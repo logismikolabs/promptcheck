@@ -13,6 +13,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
   <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
   <a href="https://github.com/logismikolabs/promptcheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/promptcheck/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@logismikolabs/promptcheck"><img src="https://img.shields.io/npm/v/@logismikolabs/promptcheck?label=npm" alt="npm version" /></a>
   <a href="https://github.com/logismikolabs/promptcheck/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/promptcheck" alt="Latest release" /></a>
 </p>
 
@@ -27,7 +28,7 @@
 
 ## What it does
 
-- **Deterministic checks**: `contains`, `not_contains`, `equals`, `regex`, `json_valid`, `json_fields`, `max_length`, `min_length`. JSON checks accept plain output, fenced ```` ```json ```` blocks, and the first `{...}` object in the text.
+- **Deterministic checks**: `contains`, `not_contains`, `equals`, `regex`, `not_regex`, `json_valid`, `json_fields`, `max_length`, `min_length`. JSON checks accept plain output, fenced ```` ```json ```` blocks, and the first `{...}` object in the text. Case files are validated when parsed: a check with a missing value, an empty or invalid regex, a non-numeric length limit, or no required fields fails with the line number instead of passing silently.
 - **Budgets**: `maxCostUsd`, `maxTotalTokens`, `maxP95LatencyMs`, and `maxFailedCases`, evaluated from real token usage and measured latency.
 - **Record and replay**: `--mode record` calls the provider and writes a cassette keyed by case id, model, system prompt, and input; `--mode replay` needs no API key and produces reproducible token, cost, and latency numbers for CI.
 - **Baseline regressions**: `--update-baseline` stores per-case pass state and run metrics; later runs fail when a passing case starts failing, or when total cost or p95 latency grows beyond tolerance (defaults: 10% cost, 15% latency).
@@ -123,6 +124,7 @@ The command exits `0` when every case passes and budgets and regressions are cle
 | `not_contains` | `value` | Output does not contain the substring |
 | `equals` | `value` | Trimmed output equals the trimmed value |
 | `regex` | `pattern` | Output matches the regular expression |
+| `not_regex` | `pattern` | Output does not match the regular expression |
 | `json_valid` | none | Output parses as JSON |
 | `json_fields` | `required` | Parsed JSON object has every listed top-level field |
 | `max_length` | `value` | Unicode code-point length is at most the value |

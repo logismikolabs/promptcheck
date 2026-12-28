@@ -5,6 +5,7 @@ const KNOWN_CHECKS = new Set<string>([
   'not_contains',
   'equals',
   'regex',
+  'not_regex',
   'json_valid',
   'json_fields',
   'max_length',
@@ -21,10 +22,60 @@ function validateCheck(entry: unknown, where: string): Check {
     throw new Error(`${where}: unknown check type "${String(type)}"`);
   }
   const check: Check = { type: type as CheckType };
-  if (typeof record.value === 'string' || typeof record.value === 'number') check.value = record.value;
+  const value = record.value;
+  if (value !== undefined) {
+    if (typeof value !== 'string' && typeof value !== 'number') {
+      throw new Error(`${where}: "value" must be a string or number`);
+    }
+    check.value = value;
+  }
   if (typeof record.pattern === 'string') check.pattern = record.pattern;
-  if (Array.isArray(record.required)) {
-    check.required = record.required.filter((item): item is string => typeof item === 'string');
+
+  switch (type) {
+    case 'contains':
+    case 'not_contains':
+    case 'equals':
+      if (value === undefined) throw new Error(`${where}: ${type} needs a "value"`);
+      break;
+    case 'regex':
+    case 'not_regex': {
+      const pattern = check.pattern ?? (typeof value === 'string' ? value : '');
+      if (pattern === '') throw new Error(`${where}: ${type} needs a non-empty "pattern"`);
+      try {
+        new RegExp(pattern);
+      } catch (error) {
+        throw new Error(`${where}: invalid regex "${pattern}" (${error instanceof Error ? error.message : String(error)})`);
+      }
+      check.pattern = pattern;
+      break;
+    }
+    case 'json_fields': {
+      if (!Array.isArray(record.required)) {
+        throw new Error(`${where}: json_fields needs a "required" array of field names`);
+      }
+      const required = record.required.filter((item): item is string => typeof item === 'string' && item.trim() !== '');
+      if (required.length === 0 || required.length !== record.required.length) {
+        throw new Error(`${where}: json_fields "required" must be a non-empty array of strings`);
+      }
+      check.required = required;
+      break;
+    }
+    case 'max_length':
+    case 'min_length': {
+      const numeric =
+        typeof value === 'number'
+          ? value
+          : typeof value === 'string' && value.trim() !== ''
+            ? Number(value)
+            : Number.NaN;
+      if (!Number.isFinite(numeric) || numeric < 0) {
+        throw new Error(`${where}: ${type} needs a non-negative number "value"`);
+      }
+      check.value = numeric;
+      break;
+    }
+    default:
+      break;
   }
   return check;
 }

@@ -20,8 +20,12 @@ describe('checks', () => {
     expect(evaluateCheck({ type: 'equals', value: ' yes ' }, 'yes').passed).toBe(true);
     expect(evaluateCheck({ type: 'regex', pattern: '\\d+ days' }, 'Refunds within 30 days.').passed).toBe(true);
     expect(evaluateCheck({ type: 'regex', pattern: '[' }, 'anything').passed).toBe(false);
+    expect(evaluateCheck({ type: 'not_regex', pattern: 'error' }, 'All good').passed).toBe(true);
+    expect(evaluateCheck({ type: 'not_regex', pattern: 'error' }, 'An error occurred').passed).toBe(false);
     expect(evaluateCheck({ type: 'max_length', value: 5 }, 'longer text').passed).toBe(false);
     expect(evaluateCheck({ type: 'min_length', value: 5 }, 'longer text').passed).toBe(true);
+    expect(evaluateCheck({ type: 'contains' }, 'anything').passed).toBe(false);
+    expect(evaluateCheck({ type: 'json_fields', required: [] }, '{"answer":"yes"}').passed).toBe(false);
   });
 
   it('parses JSON, including fenced blocks, and checks required fields', () => {
@@ -33,6 +37,7 @@ describe('checks', () => {
     expect(fields.passed).toBe(false);
     expect(fields.message).toContain('confidence');
     expect(evaluateCheck({ type: 'json_fields', required: ['answer'] }, '{"answer":"yes"}').passed).toBe(true);
+    expect(evaluateCheck({ type: 'json_fields', required: ['toString'] }, '{"answer":"yes"}').passed).toBe(false);
   });
 
   it('evaluates every check in a case', () => {
@@ -68,6 +73,12 @@ describe('case parsing', () => {
     expect(() => parseCasesJsonl('{"id":"a"', 'cases.jsonl')).toThrow('cases.jsonl:1');
     expect(() => parseCasesJsonl('{"id":"a","input":"x"}\n{"id":"a","input":"y"}', 'cases.jsonl')).toThrow('duplicate id');
     expect(() => parseCasesJsonl('{"id":"a","input":"x","checks":[{"type":"nope"}]}', 'cases.jsonl')).toThrow('unknown check type');
+    expect(() => parseCasesJsonl('{"id":"a","input":"x","checks":[{"type":"contains"}]}', 'cases.jsonl')).toThrow('needs a "value"');
+    expect(() => parseCasesJsonl('{"id":"a","input":"x","checks":[{"type":"regex","pattern":"["}]}', 'cases.jsonl')).toThrow('invalid regex');
+    expect(() => parseCasesJsonl('{"id":"a","input":"x","checks":[{"type":"regex"}]}', 'cases.jsonl')).toThrow('pattern');
+    expect(() => parseCasesJsonl('{"id":"a","input":"x","checks":[{"type":"max_length","value":-1}]}', 'cases.jsonl')).toThrow('non-negative');
+    expect(() => parseCasesJsonl('{"id":"a","input":"x","checks":[{"type":"json_fields"}]}', 'cases.jsonl')).toThrow('required');
+    expect(() => parseCasesJsonl('{"id":"a","input":"x","checks":[{"type":"json_fields","required":[]}]}', 'cases.jsonl')).toThrow('required');
     expect(() => parseCasesJsonl('', 'cases.jsonl')).toThrow('no cases found');
   });
 });

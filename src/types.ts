@@ -3,6 +3,7 @@ export type CheckType =
   | 'not_contains'
   | 'equals'
   | 'regex'
+  | 'not_regex'
   | 'json_valid'
   | 'json_fields'
   | 'max_length'
