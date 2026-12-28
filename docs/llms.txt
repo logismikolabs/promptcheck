@@ -1,0 +1,17 @@
+# promptcheck
+
+> Regression tests and cost/latency budgets for LLM features: JSONL eval cases, deterministic checks, record/replay cassettes, baseline diffs, and CI-ready reports.
+
+- Repository: https://github.com/logismikolabs/promptcheck
+- Documentation: https://logismikolabs.github.io/promptcheck/
+- Releases: https://github.com/logismikolabs/promptcheck/releases
+- Maintainer: Logismiko Labs (https://logismikolabs.github.io/)
+
+## Install
+
+npm install https://github.com/logismikolabs/promptcheck/releases/download/v0.1.0/promptcheck-0.1.0.tgz
+
+## Quick CLI Usage
+
+npx promptcheck run --cases cases.jsonl --mode replay --report report.md
+npx promptcheck run --cases cases.jsonl --mode record --update-baseline

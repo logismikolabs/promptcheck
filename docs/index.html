@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>promptcheck: LLM Regression Tests and Budgets | Logismiko Labs</title>
+  <meta name="description" content="Zero-dependency CLI and library for LLM regression tests: JSONL eval cases, deterministic checks, record and replay cassettes, cost, token, and latency budgets, and baseline diffs." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.github.io/promptcheck/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="promptcheck: Logismiko Labs" />
+  <meta property="og:title" content="promptcheck: LLM Regression Tests and Budgets" />
+  <meta property="og:description" content="Eval cases, deterministic checks, record and replay cassettes, and cost and latency budgets for LLM features." />
+  <meta property="og:url" content="https://logismikolabs.github.io/promptcheck/" />
+  <meta property="og:image" content="https://logismikolabs.github.io/promptcheck/assets/social-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="promptcheck: LLM Regression Tests and Budgets" />
+  <meta name="twitter:description" content="Eval cases, deterministic checks, record and replay cassettes, and cost and latency budgets for LLM features." />
+  <meta name="twitter:image" content="https://logismikolabs.github.io/promptcheck/assets/social-preview.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#">
+        <img src="./favicon.svg" alt="" width="26" height="26" />
+        <span>promptcheck</span>
+        <span class="brand-pill">v0.1.0</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu"><label for="nav-toggle" class="nav-toggle-btn">Menu</label>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#usage">Usage</a>
+        <a href="https://logismikolabs.github.io/">Logismiko Labs</a>
+        <a href="https://github.com/logismikolabs/promptcheck">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Logismiko Labs · Open Source</div>
+          <h1>LLM features, tested like code.</h1>
+          <p class="lead">
+            Regression tests and cost, token, and latency budgets for LLM features, with record and
+            replay cassettes so CI runs without an API key. Zero runtime dependencies.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#usage">Quick Start</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/promptcheck/releases">Releases</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/promptcheck">View Source</a>
+          </div>
+          <div class="install-box">
+            <code id="install-cmd">npm install https://github.com/logismikolabs/promptcheck/releases/download/v0.1.0/promptcheck-0.1.0.tgz</code>
+            <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="../assets/social-preview.svg" alt="promptcheck by Logismiko Labs: regression tests and budgets for LLM features" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>What It Does</h2>
+          <p>Cases are data, checks are deterministic, and recorded outputs make CI reproducible.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>JSONL Eval Cases</h3>
+            <p>One case per line with an id, input, optional system prompt, tags, max tokens, and checks.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Deterministic Checks</h3>
+            <p>Eight checks: <code>contains</code>, <code>not_contains</code>, <code>equals</code>, <code>regex</code>, <code>json_valid</code>, <code>json_fields</code>, <code>max_length</code>, and <code>min_length</code>.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Record and Replay</h3>
+            <p>Cassettes are keyed by case id, model, system prompt, and input. Replay needs no provider and no API key.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Budgets</h3>
+            <p>Limits for total cost, total tokens, p95 latency, and failed cases, computed from real token usage and measured latency.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Baseline Diffs</h3>
+            <p>Fails when a passing case starts failing, or when total cost or p95 latency grows past tolerance.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Reports</h3>
+            <p>Terminal summary, Markdown report for CI artefacts, JSON results, and clear exit codes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <h2>How It Works</h2>
+          <p>Record once against your provider; replay on every change.</p>
+        </div>
+        <div class="pipe">
+          <article class="pipe-step">
+            <span class="pipe-num">Step 1</span>
+            <h3>Write cases</h3>
+            <p>Eval cases live in JSONL beside your code, with checks and tags.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 2</span>
+            <h3>Record outputs</h3>
+            <p>An OpenAI-compatible provider returns text, token usage, and latency; the cassette is written once.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 3</span>
+            <h3>Replay in CI</h3>
+            <p>Recorded outputs replay with deterministic checks, token counts, cost, and latency.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 4</span>
+            <h3>Enforce budgets</h3>
+            <p>Budgets and the baseline decide pass or fail for the run.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="usage" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Start</h2>
+          <p>Install from source, record a cassette, then replay it without a key.</p>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Shell</span>
+            <span>CLI</span>
+          </div>
+          <pre><code>npm install
+npm run build
+export OPENAI_API_KEY=...
+node dist/cli.js run --cases cases.jsonl --mode record --update-baseline --report report.md
+node dist/cli.js run --cases cases.jsonl --mode replay --report report.md</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>TypeScript</span>
+            <span>API</span>
+          </div>
+          <pre><code>import { parseCasesJsonl, runCases, summarize, checkBudgets } from 'promptcheck';
+
+const cases = parseCasesJsonl(jsonlText, 'cases.jsonl');
+const outcome = await runCases({ cases, model: 'gpt-4o-mini', mode: 'auto', provider, pricing });
+const summary = summarize(outcome.results);
+const violations = checkBudgets(summary, { maxCostUsd: 0.05 });</code></pre>
+        </div>
+        <p>
+          Modes: <code>auto</code> replays when a cassette entry exists, <code>replay</code> never calls a
+          provider, <code>record</code> writes the cassette, and <code>live</code> ignores it. Limits,
+          checks reference, and configuration are documented in the
+          <a href="https://github.com/logismikolabs/promptcheck#readme">README</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>promptcheck</strong> by <a href="https://logismikolabs.github.io/">Logismiko Labs</a> · MIT License
+      </div>
+      <div>
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="https://github.com/logismikolabs/promptcheck">GitHub</a> ·
+        <a href="https://github.com/logismikolabs/promptcheck/releases">Releases</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyInstall() {
+      const text = document.getElementById('install-cmd').textContent;
+      navigator.clipboard?.writeText(text);
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    }
+  </script>
+</body>
+</html>

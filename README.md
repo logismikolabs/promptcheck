@@ -1,6 +1,27 @@
+<p align="center">
+  <img src="./assets/social-preview.svg" alt="promptcheck by Logismiko Labs: regression tests and budgets for LLM features" width="100%" />
+</p>
+
 # promptcheck
 
 > Regression tests and cost/latency budgets for LLM features: JSONL eval cases, deterministic checks, record/replay cassettes, baseline diffs, and CI-friendly reports.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7.0" />
+  <img src="https://img.shields.io/badge/Dependencies-0-0D9488" alt="Zero dependencies" />
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js&logoColor=white" alt="Node.js >= 20" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
+  <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
+  <a href="https://github.com/logismikolabs/promptcheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/promptcheck/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://github.com/logismikolabs/promptcheck/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/promptcheck" alt="Latest release" /></a>
+</p>
+
+<p align="center">
+  <a href="https://logismikolabs.github.io/promptcheck/"><img src="https://img.shields.io/badge/Documentation-334155?style=for-the-badge" alt="Documentation" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-0F766E?style=for-the-badge" alt="Quick Start" /></a>
+  <a href="#checks-reference"><img src="https://img.shields.io/badge/Checks-334155?style=for-the-badge" alt="Checks" /></a>
+  <a href="#library"><img src="https://img.shields.io/badge/Library-334155?style=for-the-badge" alt="Library" /></a>
+</p>
 
 `promptcheck` is a zero-dependency TypeScript CLI and library for testing LLM-powered features the way you test everything else. Write eval cases as JSONL, attach deterministic checks, run them against any OpenAI-compatible `/chat/completions` endpoint, record the outputs into a cassette so CI can replay them with no API key, and fail the build when a case regresses, a budget is exceeded, or cost and latency drift past tolerance.
 
@@ -12,7 +33,15 @@
 - **Baseline regressions**: `--update-baseline` stores per-case pass state and run metrics; later runs fail when a passing case starts failing, or when total cost or p95 latency grows beyond tolerance (defaults: 10% cost, 15% latency).
 - **Reports**: a terminal summary, a Markdown report for CI artefacts, and JSON results.
 
-## Install and run from source
+## Installation
+
+Install directly from the latest GitHub Release (no npm registry or auth required):
+
+```bash
+npm install https://github.com/logismikolabs/promptcheck/releases/download/v0.1.0/promptcheck-0.1.0.tgz
+```
+
+Or run directly from source:
 
 ```bash
 git clone https://github.com/logismikolabs/promptcheck.git
@@ -112,6 +141,12 @@ Exports include every function used by the CLI plus the `EvalCase`, `Check`, `Ca
 - **Cassette keys ignore temperature and max tokens.** Changing those does not invalidate existing entries; changing model, system prompt, or input does.
 - **`auto` mode does not modify the cassette file.** Only `--mode record` writes it.
 
+## Ecosystem
+
+- [Documentation site](https://logismikolabs.github.io/promptcheck/): features, workflow, and quick start.
+- Writing: [Evaluating AI features](https://logismikolabs.com/writing/evaluating-ai-features.html), [Guarding LLM cost](https://logismikolabs.com/writing/guarding-llm-cost.html), and [Prompt pipelines](https://logismikolabs.com/writing/prompt-pipeline.html).
+- [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+
 ## Development
 
 ```bash
@@ -121,6 +156,21 @@ npm run build
 npm test
 ```
 
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for release history.
+
 ## License
 
-[MIT](./LICENSE) Copyright (c) 2026 [logismikolabs](https://github.com/logismikolabs)
+MIT © [logismikolabs](https://github.com/logismikolabs)
+
+---
+
+<p align="center">
+  <a href="https://github.com/logismikolabs">
+    <img src="./assets/logismikolabs.jpg" alt="Logismiko Labs: Measured tools for shipping software." width="560" />
+  </a>
+</p>
+<p align="center">
+  Built and maintained by <a href="https://github.com/logismikolabs"><strong>Logismiko Labs</strong></a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+</p>
