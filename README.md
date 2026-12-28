@@ -35,10 +35,16 @@
 
 ## Installation
 
-Install directly from the latest GitHub Release (no npm registry or auth required):
+Install from npm:
 
 ```bash
-npm install https://github.com/logismikolabs/promptcheck/releases/download/v0.1.0/promptcheck-0.1.0.tgz
+npm install -D @logismikolabs/promptcheck
+```
+
+Or run it without installing it first:
+
+```bash
+npx @logismikolabs/promptcheck --help
 ```
 
 Or run directly from source:
@@ -52,6 +58,16 @@ node dist/cli.js --help
 ```
 
 The package publishes a `promptcheck` bin when installed. Node.js 20+ provides `fetch`; there are no runtime dependencies.
+
+## GitHub Actions
+
+```yaml
+- uses: logismikolabs/promptcheck@v0.1.0
+  with:
+    args: run --cases cases.jsonl --mode replay --report report.md
+```
+
+`args` is passed straight to the `promptcheck` CLI, and `version` selects the npm release to run (default `latest`).
 
 ## Quick start
 
@@ -115,7 +131,7 @@ The command exits `0` when every case passes and budgets and regressions are cle
 ## Library
 
 ```ts
-import { parseCasesJsonl, createOpenAiCompatibleProvider, runCases, summarize, checkBudgets } from 'promptcheck';
+import { parseCasesJsonl, createOpenAiCompatibleProvider, runCases, summarize, checkBudgets } from '@logismikolabs/promptcheck';
 
 const cases = parseCasesJsonl(jsonlText, 'cases.jsonl');
 const provider = createOpenAiCompatibleProvider({ baseUrl: 'https://api.openai.com/v1', apiKey: process.env.OPENAI_API_KEY! });

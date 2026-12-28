@@ -57,7 +57,7 @@
             <a class="btn btn-ghost" href="https://github.com/logismikolabs/promptcheck">View Source</a>
           </div>
           <div class="install-box">
-            <code id="install-cmd">npm install https://github.com/logismikolabs/promptcheck/releases/download/v0.1.0/promptcheck-0.1.0.tgz</code>
+            <code id="install-cmd">npm install -D @logismikolabs/promptcheck</code>
             <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
           </div>
         </div>
@@ -155,7 +155,7 @@ node dist/cli.js run --cases cases.jsonl --mode replay --report report.md</code>
             <span>TypeScript</span>
             <span>API</span>
           </div>
-          <pre><code>import { parseCasesJsonl, runCases, summarize, checkBudgets } from 'promptcheck';
+          <pre><code>import { parseCasesJsonl, runCases, summarize, checkBudgets } from '@logismikolabs/promptcheck';
 
 const cases = parseCasesJsonl(jsonlText, 'cases.jsonl');
 const outcome = await runCases({ cases, model: 'gpt-4o-mini', mode: 'auto', provider, pricing });

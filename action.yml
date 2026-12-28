@@ -1,0 +1,23 @@
+name: 'promptcheck'
+description: 'Regression tests and cost/latency budgets for LLM features: JSONL eval cases, record/replay cassettes and baseline diffs'
+author: 'Logismiko Labs'
+branding:
+  icon: 'check-circle'
+  color: 'teal'
+
+inputs:
+  args:
+    description: 'Arguments passed to the promptcheck CLI'
+    required: false
+    default: 'run --cases cases.jsonl'
+  version:
+    description: 'Version of @logismikolabs/promptcheck to run'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run promptcheck
+      shell: bash
+      run: npx --yes @logismikolabs/promptcheck@${{ inputs.version }} ${{ inputs.args }}

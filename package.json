@@ -1,5 +1,8 @@
 {
-  "name": "promptcheck",
+  "name": "@logismikolabs/promptcheck",
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.1.0",
   "description": "Regression tests and cost/latency budgets for LLM features: JSONL eval cases, deterministic checks, record/replay cassettes, baseline diffs, and CI-friendly reports.",
   "type": "module",
