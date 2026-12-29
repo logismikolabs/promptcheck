@@ -164,6 +164,7 @@ Exports include every function used by the CLI plus the `EvalCase`, `Check`, `Ca
 - [Documentation site](https://logismikolabs.github.io/promptcheck/): features, workflow, and quick start.
 - Writing: [Evaluating AI features](https://logismikolabs.com/writing/evaluating-ai-features.html), [Guarding LLM cost](https://logismikolabs.com/writing/guarding-llm-cost.html), and [Prompt pipelines](https://logismikolabs.com/writing/prompt-pipeline.html).
 - [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+- Need help fixing what these checks find? See [Logismiko Labs services](https://logismikolabs.com/#services).
 
 ## Development
 
